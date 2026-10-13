@@ -8,27 +8,30 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class User extends Actor
 {
-    String name;
-    Pokemon pokemon;
+    private String name;
+    private Pokemon pokemon;
     
     public void User(String name) {
         this.name = name;
+        this.pokemon = null;
     }
     
     public void setPokemon(Pokemon p) {
-        
+        this.pokemon = p;
     }
     
     public Pokemon getPokemon() {
         return this.pokemon;
     }
     
-    public void sWitch() {
-        
+    public void switchPokemon(Pokemon p) {
+        setPokemon(p);
     }
     
     public void heal() {
-        
+        if (this.pokemon != null) {
+            this.pokemon.heal();
+        }
     }
     
     public void attack(String name, User enemy) {
