@@ -36,7 +36,7 @@ public class GadgetShop {
 
         // A4. TODO: round savings to cents.
         //     Multiply by 100, use Math.round, then divide by 100.0
-        double savingsCents = Math.random()*100+1;
+        double savingsCents = Math.round(savings*100)/100.0;
         System.out.println("A4 Savings (rounded): " + savingsCents);
 
         // A5. TODO: a random whole number from 1 to 100 using Math.random()
