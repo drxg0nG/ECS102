@@ -36,22 +36,24 @@ public class SimpleServer {
         serverSocket.close();
     }
 
-    public void main(String[] args) {
-        Scanner input = new Scanner(System.in);
+    public static void main(String[] args) throws Exception {
         try {
             SimpleServer server = new SimpleServer(9090);
             server.acceptClient();
+            Scanner input = new Scanner(System.in);
             while (true) {
                 String message = input.nextLine();
                 server.sendMessage(message);
                 String response = server.receiveMessage();
                 System.out.println("Client: "+response);
-                if (response.equals("stop")) {
+                if (message.equals("stop")) {
                     break;
                 }
             }
+            server.close();
+            input.close();
         } catch (Exception e) {
-
+            e.printStackTrace();
         }
     }
 
